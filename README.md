@@ -32,7 +32,8 @@ tech_news_tracker/
 ├── index.html                 # Redirects to viewer/
 ├── general_news_in_tech/      # One .md per calendar day (general brief)
 ├── technical_news_in_AI/      # One .md per calendar day (AI technical brief)
-├── AI_info_tracker.md         # Editorial rules for AI technical briefs (for authors/agents)
+├── AI_info_tracker.md         # Editorial rules for AI technical briefs (read by tech-info-tracker)
+├── GENERAL_brief_format.md    # Markdown shape for general briefs (read by tech-news-tracker)
 ├── viewer/
 │   ├── index.html             # Main UI
 │   ├── app.js                 # Loads manifest + markdown, renders cards
@@ -41,6 +42,8 @@ tech_news_tracker/
 │   ├── manifest.json          # Generated list of available dates
 │   ├── generate_manifest.py   # Scans folders → manifest.json
 │   └── serve.sh               # Local dev: manifest + python http.server
+├── .cursor/agents/
+│   └── tech-news-tracker.md   # Versioned copy; install to ~/.cursor/agents/
 └── .github/workflows/pages.yml # GitHub Pages deploy on push to main
 ```
 
@@ -165,10 +168,14 @@ See existing files under both folders for working examples.
 
 ### Automated briefings (Cursor IDE)
 
-On the author’s machine, daily briefs can be produced with Cursor agents:
+On the author’s machine, daily briefs are normally produced by **Cursor subagents**. Install agent definitions from this repo into `~/.cursor/agents/` (e.g. copy `.cursor/agents/tech-news-tracker.md`). The repo also holds **spec/format** files; both sides are part of the editorial workflow.
 
-- **General tech:** `tech-news-tracker` → writes `general_news_in_tech/YYYY-MM-DD.md`
-- **AI technical:** `tech-info-tracker` → writes `technical_news_in_AI/YYYY-MM-DD.md` using `AI_info_tracker.md`
+| Feed | Cursor agent definition (author machine) | In-repo companion doc | Output |
+|------|------------------------------------------|-------------------------|--------|
+| General tech | `.cursor/agents/tech-news-tracker.md` in repo → `~/.cursor/agents/` (`tech-news-tracker`) | `GENERAL_brief_format.md` (parser contract; keep agent output aligned) | `general_news_in_tech/YYYY-MM-DD.md` |
+| AI technical | `~/.cursor/agents/tech-info-tracker.md` (`tech-info-tracker`) | `AI_info_tracker.md` (agent reads this as source of truth) | `technical_news_in_AI/YYYY-MM-DD.md` |
+
+Invoke the agents by name in Cursor (e.g. “run today’s tech-news-tracker” / `tech-info-tracker`). They are not shell scripts, but they are **core tooling** for whoever maintains the daily markdown—not optional if you rely on automated research instead of hand-written briefs.
 
 That automation is **optional for hosting**. The server only needs the markdown files plus a regenerated `manifest.json`.
 
