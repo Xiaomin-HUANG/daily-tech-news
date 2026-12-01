@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Tech News</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+      <div class="noise"></div>
+    </div>
+    <div class="shell">
+      <header class="hero">
+        <p class="hero-kicker">Your daily briefing</p>
+        <h1 class="hero-date" id="hero-date">Loading…</h1>
+        <p class="hero-sub" id="hero-sub"></p>
+      </header>
+
+      <div class="toolbar glass">
+        <label for="date-select">Edition</label>
+        <select id="date-select" aria-label="Choose date"></select>
+        <nav class="pill-nav" aria-label="Jump to section">
+          <a class="pill" href="#general">General tech</a>
+          <a class="pill" href="#ai">AI technical</a>
+        </nav>
+      </div>
+
+      <div id="errors" class="error-banner" hidden></div>
+
+      <section class="block glass block-general" id="general" aria-labelledby="general-heading">
+        <div class="block-header">
+          <h2 id="general-heading">General tech news</h2>
+        </div>
+        <div id="general-content" class="card-stack"></div>
+      </section>
+
+      <section class="block glass block-ai" id="ai" aria-labelledby="ai-heading">
+        <div class="block-header">
+          <h2 id="ai-heading">AI technical news</h2>
+        </div>
+        <div id="ai-content" class="card-stack"></div>
+      </section>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

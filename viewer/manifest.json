@@ -1,0 +1,9 @@
+{
+  "dates": [
+    "2026-11-30"
+  ],
+  "paths": {
+    "general": "general_news_in_tech",
+    "ai": "technical_news_in_AI"
+  }
+}

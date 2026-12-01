@@ -1,0 +1,1 @@
+# python3 viewer/generate_manifest.py 
