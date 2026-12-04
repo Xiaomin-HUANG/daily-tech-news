@@ -34,4 +34,3 @@ For each story:
 Rules:
 - Every claim must have a link. If you cannot verify a story, leave it out.
 - Write in English, plain and short. No hype words.
-- After saving the file, reply with the file path and the top 3 headlines only.
