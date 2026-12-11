@@ -110,3 +110,5 @@ Candidate discovered
 If a feed is missing in the viewer, first check whether its dated Markdown file exists. Run the missing tracker if it does not. If both files exist, regenerate the manifest, check that the server root is the repo root, and check the failing brief against its format rules.
 
 This tree describes how the tracker **should** handle failures. It does not certify earlier editions: the December 3 general tracker, for example, reported carrying a December 2 CISA statement with no precise publication time, so that item’s fit within the 24-hour window was not established. Search coverage is not exhaustive, and the repo stores final briefs and citations, not raw pages, a search history, or a reproducible verification log.
+
+
